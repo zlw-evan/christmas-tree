@@ -793,8 +793,9 @@ body.render-mode.vertical-mode .finale-cn {
   .hud-master-toggle {
     right: calc(10px + env(safe-area-inset-right, 0px));
     bottom: calc(112px + env(safe-area-inset-bottom, 0px));
-    padding: 6px 10px;
-    font-size: 11px;
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 12px;
     background: rgba(14, 12, 30, 0.82);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -894,6 +895,23 @@ body.render-mode.vertical-mode .finale-cn {
 
   .finale-cn {
     font-size: clamp(16px, 4.6vw, 22px);
+  }
+}
+
+/* Touch devices have no hover: keep the restore-HUD button visible and tappable */
+@media (hover: none), (any-pointer: coarse) {
+  .hud-master-toggle {
+    min-height: 40px;
+  }
+
+  body.hud-all-hidden .hud-master-toggle {
+    opacity: 0.96;
+    background: rgba(14, 12, 30, 0.9);
+    border-color: rgba(255, 224, 153, 0.62);
+  }
+
+  body.hud-all-hidden .hud-master-toggle .hud-toggle-label {
+    display: inline;
   }
 }
 </style>
